@@ -1,0 +1,35 @@
+first of you have to create a react project with tailwind CSS using vite  
+and create a file name tsconfig.json and put all of this.
+///////////////////////
+{  "compilerOptions": {
+    "baseUrl": ".",
+    "paths": {
+      "@/*": ["./src/*"]
+    }
+  }
+}
+
+///////////////
+
+// then got to vite.config.js and delete all of data and  paste this..
+
+import path from "path"
+import tailwindcss from "@tailwindcss/vite"
+import react from "@vitejs/plugin-react"
+import { defineConfig } from "vite"
+
+// https://vite.dev/config/
+export default defineConfig({
+  plugins: [react(), tailwindcss()],
+  resolve: {
+    alias: {
+      "@": path.resolve(__dirname, "./src"),
+    },
+  },
+})
+
+
+// after that you have to paste this to terminal,,
+npx shadcn@latest init
+// In the terminal you have put y then Radix UI after that select nova and enter . 
+Now u are ready to use shadcn components.
